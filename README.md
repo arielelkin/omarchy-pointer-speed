@@ -4,11 +4,15 @@ An Omarchy Shell panel with a slider and numeric input for every connected
 mouse and trackpad. Adjustments are saved per device. **Default** removes the
 panel's override so the device uses your Hyprland configuration again.
 
+## Demo
+
+![The Bluetooth mouse speed changes while the built-in trackpad stays at its default speed.](docs/demo.gif)
+
 ## Install
 
 Requires Lua-based Hyprland and Omarchy Shell's plugin system. Tested with
 Hyprland 0.56.2. Install from a Git URL with
-`omarchy plugin add <repo-url> --enable`, or run the following from a clone:
+`omarchy plugin add https://github.com/arielelkin/omarchy-pointer-speed --enable`, or run the following from a clone:
 
 ```sh
 plugin_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/ariel.pointer-speed"
