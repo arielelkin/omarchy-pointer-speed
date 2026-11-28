@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "ariel.pointer-speed",
+  "name": "Pointer Speed",
+  "version": "0.2.0",
+  "author": "Ariel",
+  "description": "Adjust and save pointer speed per device",
+  "kinds": ["panel"],
+  "entryPoints": {"panel": "Panel.qml"}
+}

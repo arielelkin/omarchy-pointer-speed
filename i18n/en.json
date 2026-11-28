@@ -1,0 +1,16 @@
+{
+  "title": "Pointer Speed",
+  "sample": "Demo · sample devices",
+  "loading": "Finding pointing devices…",
+  "setup": "Enable the Pointer Speed module in Hyprland to save changes. See the plugin README.",
+  "empty": "No pointing devices found.",
+  "readError": "Could not list pointing devices.",
+  "applyError": "Could not change pointer speed.",
+  "slower": "Slower",
+  "faster": "Faster",
+  "bluetooth": "Bluetooth",
+  "usb": "USB",
+  "trackpad": "Built-in Trackpad",
+  "deviceSpeed": "%1 speed",
+  "default": "Default"
+}
