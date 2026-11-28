@@ -76,8 +76,8 @@ Item {
     pendingDevice = device.name
     pendingSpeed = value
     speedWriter.command = value === null
-      ? ["python", settingsHelper, "reset", "--", device.name]
-      : ["python", settingsHelper, "set", "--", device.name, String(value)]
+      ? ["python", "-B", settingsHelper, "reset", "--", device.name]
+      : ["python", "-B", settingsHelper, "set", "--", device.name, String(value)]
     speedWriter.running = true
   }
 
@@ -91,31 +91,42 @@ Item {
 
   Process {
     id: deviceReader
-    command: ["python", root.settingsHelper, "list"]
-    stdout: StdioCollector { id: deviceOutput; waitForEnd: true }
+    command: ["python", "-B", root.settingsHelper, "list"]
+    stdout: StdioCollector {
+      id: deviceOutput
+      waitForEnd: true
+
+      onStreamFinished: {
+        try {
+          const result = JSON.parse(deviceOutput.text)
+          root.configured = result.configured
+          root.devices = result.devices
+        } catch (error) {
+          console.warn("Invalid pointer device list:", error, deviceOutput.text.length)
+          root.errorKey = "readError"
+        }
+      }
+    }
+    stderr: StdioCollector {
+      waitForEnd: true
+
+      onStreamFinished: {
+        if (text.trim()) console.warn("Pointer device listing failed:", text.trim())
+      }
+    }
 
     onExited: function(exitCode) {
-      if (exitCode !== 0) {
-        root.errorKey = "readError"
-        return
-      }
-      try {
-        const result = JSON.parse(deviceOutput.text)
-        root.configured = result.configured
-        root.devices = result.devices
-      } catch (error) {
-        root.errorKey = "readError"
-      }
+      if (exitCode !== 0) root.errorKey = "readError"
     }
   }
 
   Process {
     id: speedWriter
-    stdout: StdioCollector { id: writeOutput; waitForEnd: true }
+    stdout: StdioCollector { waitForEnd: true }
     stderr: StdioCollector { id: writeError; waitForEnd: true }
 
     onExited: function(exitCode) {
-      if (exitCode === 0 && writeOutput.text.trim() === "ok") {
+      if (exitCode === 0) {
         root.recordSpeed(root.pendingDevice, root.pendingSpeed)
       } else {
         console.warn("Pointer sensitivity update failed:", exitCode, writeError.text.trim())
